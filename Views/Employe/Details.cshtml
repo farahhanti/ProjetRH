@@ -1,0 +1,8 @@
+@model ProjetRH.Models.Employe
+<h2>Détails Employé</h2>
+<p>Nom: @Model.Nom</p>
+<p>Prénom: @Model.Prenom</p>
+<p>Département: @Model.Departement?.Nom</p>
+<!-- autres infos -->
+<a asp-action="Edit" asp-route-id="@Model.EmployeId">Modifier</a>
+<a asp-action="Index">Retour à la liste</a>

@@ -1,0 +1,8 @@
+@model ProjetRH.Models.Rapport
+<h2>Supprimer le rapport</h2>
+<p>Voulez-vous supprimer le rapport "@Model.Titre" ?</p>
+<form asp-action="DeleteConfirmed">
+    <input type="hidden" asp-for="RapportId" />
+    <button type="submit">Confirmer</button>
+</form>
+<a asp-action="Index">Annuler</a>

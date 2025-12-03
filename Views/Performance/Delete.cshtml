@@ -1,0 +1,8 @@
+@model ProjetRH.Models.Performance
+<h2>Supprimer la performance</h2>
+<p>Voulez-vous supprimer cette performance de @Model.Employe?.Nom @Model.Employe?.Prenom pour la période "@Model.Periode" ?</p>
+<form asp-action="DeleteConfirmed">
+    <input type="hidden" asp-for="PerformanceId" />
+    <button type="submit">Confirmer</button>
+</form>
+<a asp-action="Index">Annuler</a>

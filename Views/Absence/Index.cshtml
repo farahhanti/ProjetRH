@@ -1,0 +1,350 @@
+@model IEnumerable<ProjetRH.Models.Absence>
+
+    @{
+    ViewData["Title"] = "Gestion des absences";
+    }
+
+    <div class="app-shell">
+        <!-- SIDEBAR + LAYOUT global viennent déjà du _Layout, donc ici seulement le contenu -->
+        <div class="app-main">
+            <!-- Topbar utilisateur (optionnel, si déjà dans _Layout ne pas dupliquer) -->
+            <div class="app-topbar">
+                <div class="user-pill">
+                    <div class="user-avatar">RH</div>
+                    <div>
+                        <div style="font-weight:600;">Espace RH</div>
+                        <div style="font-size:0.75rem;color:var(--text-muted);">Admin</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Titre de page + bouton -->
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Gestion des absences</h1>
+                    <p class="page-subtitle">Suivi et validation des demandes d'absence</p>
+                </div>
+                <a asp-controller="Absence" asp-action="Create" class="btn-primary-pill btn-large">
+                    <span>+ Nouvelle demande</span>
+                </a>
+            </div>
+
+            <!-- Cartes statistiques -->
+            <div class="absence-kpi-row">
+                <div class="card-soft kpi-card">
+                    <div class="kpi-label">Absences en cours</div>
+                    <div class="kpi-value">0</div>
+                </div>
+                <div class="card-soft kpi-card">
+                    <div class="kpi-label">En attente d'approbation</div>
+                    <div class="kpi-value">0</div>
+                </div>
+                <div class="card-soft kpi-card">
+                    <div class="kpi-label">Jours d'absence (mois)</div>
+                    <div class="kpi-value">0</div>
+                </div>
+            </div>
+
+            <!-- Zone principale : tableau + calendrier -->
+            <div class="absence-main-grid">
+                <!-- Colonne gauche : demandes récentes -->
+                <div class="card-soft absence-requests">
+                    <div class="section-header">
+                        <h2>Demandes récentes</h2>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="table-absences">
+                            <thead>
+                                <tr>
+                                    <th>Employé</th>
+                                    <th>Type</th>
+                                    <th>Période</th>
+                                    <th>Durée</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model != null && Model.Any())
+                        {
+                            foreach (var absence in Model)
+                            {
+                                var jours = (absence.DateFin - absence.DateDebut).TotalDays + 1;
+                                <tr>
+                                    <td>
+                                        <div class="emp-main">
+                                            <div class="emp-avatar">@absence.Employe?.Nom?.FirstOrDefault()@absence.Employe?.Prenom?.FirstOrDefault()</div>
+                                            <div>
+                                                <div class="emp-name">@absence.Employe?.Nom @absence.Employe?.Prenom</div>
+                                                <div class="emp-email">@absence.Employe?.Departement?.Nom</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge-pill badge-type @("badge-type-" + absence.Type?.ToLower())">
+                                            @absence.Type
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="period-cell">
+                                            <div>@absence.DateDebut.ToString("dd/MM/yyyy")</div>
+                                            <span class="period-separator">au</span>
+                                            <div>@absence.DateFin.ToString("dd/MM/yyyy")</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="duration-cell">
+                                            <span>@jours</span>
+                                            <span class="duration-label">jours</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        @{
+                                            var statut = absence.Statut ?? "";
+                                            var statutClass = statut.ToLower() switch
+                                            {
+                                                "approuvé" => "badge-success",
+                                                "en attente" => "badge-warning",
+                                                "refusé" => "badge-danger",
+                                                _ => "badge-soft"
+                                            };
+                                        }
+                                        <span class="badge-pill @statutClass">
+                                            @statut
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a asp-action="Details" asp-route-id="@absence.AbsenceId" class="link-action">Détails</a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+ <!-- Lignes DEMO pour voir le design quand la base est vide -->
+                                <tr>
+                                    <td>
+                                        <div class="emp-main">
+                                            <div class="emp-avatar">SM</div>
+                                            <div>
+                                                <div class="emp-name">Sophie Martin</div>
+                                                <div class="emp-email">Développement</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge-pill badge-type badge-type-conges">Congés</span>
+                                    </td>
+                                    <td>
+                                        <div class="period-cell">
+                                            <div>01/02/2024</div>
+                                            <span class="period-separator">au</span>
+                                            <div>10/02/2024</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="duration-cell">
+                                            <span>7</span>
+                                            <span class="duration-label">jours</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge-pill badge-success">Approuvé</span>
+                                    </td>
+                                    <td><a href="#" class="link-action">Détails</a></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="emp-main">
+                                            <div class="emp-avatar">TD</div>
+                                            <div>
+                                                <div class="emp-name">Thomas Dubois</div>
+                                                <div class="emp-email">Marketing</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge-pill badge-type badge-type-maladie">Maladie</span>
+                                    </td>
+                                    <td>
+                                        <div class="period-cell">
+                                            <div>28/01/2024</div>
+                                            <span class="period-separator">au</span>
+                                            <div>30/01/2024</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="duration-cell">
+                                            <span>3</span>
+                                            <span class="duration-label">jours</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge-pill badge-success">Approuvé</span>
+                                    </td>
+                                    <td><a href="#" class="link-action">Détails</a></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="emp-main">
+                                            <div class="emp-avatar">ML</div>
+                                            <div>
+                                                <div class="emp-name">Marie Lefebvre</div>
+                                                <div class="emp-email">RH</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge-pill badge-type badge-type-formation">Formation</span>
+                                    </td>
+                                    <td>
+                                        <div class="period-cell">
+                                            <div>05/02/2024</div>
+                                            <span class="period-separator">au</span>
+                                            <div>07/02/2024</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="duration-cell">
+                                            <span>3</span>
+                                            <span class="duration-label">jours</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge-pill badge-success">Approuvé</span>
+                                    </td>
+                                    <td><a href="#" class="link-action">Détails</a></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="emp-main">
+                                            <div class="emp-avatar">PM</div>
+                                            <div>
+                                                <div class="emp-name">Pierre Moreau</div>
+                                                <div class="emp-email">Finance</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge-pill badge-type badge-type-conges">Congés</span>
+                                    </td>
+                                    <td>
+                                        <div class="period-cell">
+                                            <div>15/02/2024</div>
+                                            <span class="period-separator">au</span>
+                                            <div>20/02/2024</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="duration-cell">
+                                            <span>4</span>
+                                            <span class="duration-label">jours</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge-pill badge-warning">En attente</span>
+                                    </td>
+                                    <td><a href="#" class="link-action">Approuver</a></td>
+                                </tr>
+                        }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Colonne droite : calendrier -->
+                <div class="card-soft absence-calendar">
+                    <div class="section-header calendar-header">
+                        <div class="calendar-title">
+                            <span class="calendar-icon">📅</span>
+                            <div>
+                                <h2>Calendrier</h2>
+                                <p class="calendar-subtitle">Vue mensuelle des absences</p>
+                            </div>
+                        </div>
+                        <div class="calendar-month-switch">
+                            <button type="button" class="calendar-nav-btn">&lt;</button>
+                            <span class="calendar-month-label">Novembre 2025</span>
+                            <button type="button" class="calendar-nav-btn">&gt;</button>
+                        </div>
+                    </div>
+
+                    <div class="calendar-grid">
+                        <div class="calendar-day-name">Lu</div>
+                        <div class="calendar-day-name">Ma</div>
+                        <div class="calendar-day-name">Me</div>
+                        <div class="calendar-day-name">Je</div>
+                        <div class="calendar-day-name">Ve</div>
+                        <div class="calendar-day-name">Sa</div>
+                        <div class="calendar-day-name">Di</div>
+
+                        <!-- Ligne 1 -->
+                        <div class="calendar-day muted">27</div>
+                        <div class="calendar-day muted">28</div>
+                        <div class="calendar-day muted">29</div>
+                        <div class="calendar-day muted">30</div>
+                        <div class="calendar-day">1</div>
+                        <div class="calendar-day">2</div>
+                        <div class="calendar-day">3</div>
+
+                        <!-- Ligne 2 -->
+                        <div class="calendar-day">4</div>
+                        <div class="calendar-day">5</div>
+                        <div class="calendar-day">6</div>
+                        <div class="calendar-day">7</div>
+                        <div class="calendar-day">8</div>
+                        <div class="calendar-day">9</div>
+                        <div class="calendar-day">10</div>
+
+                        <!-- Ligne 3 -->
+                        <div class="calendar-day">11</div>
+                        <div class="calendar-day">12</div>
+                        <div class="calendar-day">13</div>
+                        <div class="calendar-day">14</div>
+                        <div class="calendar-day">15</div>
+                        <div class="calendar-day">16</div>
+                        <div class="calendar-day">17</div>
+
+                        <!-- Ligne 4 -->
+                        <div class="calendar-day">18</div>
+                        <div class="calendar-day">19</div>
+                        <div class="calendar-day">20</div>
+                        <div class="calendar-day">21</div>
+                        <div class="calendar-day active">22</div>
+                        <div class="calendar-day">23</div>
+                        <div class="calendar-day">24</div>
+
+                        <!-- Ligne 5 -->
+                        <div class="calendar-day">25</div>
+                        <div class="calendar-day">26</div>
+                        <div class="calendar-day">27</div>
+                        <div class="calendar-day">28</div>
+                        <div class="calendar-day">29</div>
+                        <div class="calendar-day muted">30</div>
+                        <div class="calendar-day muted">1</div>
+                    </div>
+
+                    <div class="calendar-legend">
+                        <div class="legend-title">Légende</div>
+                        <div class="legend-item">
+                            <span class="legend-dot legend-conges"></span>
+                            <span>Congés</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot legend-maladie"></span>
+                            <span>Maladie</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot legend-formation"></span>
+                            <span>Formation</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot legend-autre"></span>
+                            <span>Autre</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

@@ -1,0 +1,31 @@
+@model IEnumerable<ProjetRH.Models.Prediction>
+<h2>Liste des prédictions</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Employé</th>
+            <th>Type Risque</th>
+            <th>Probabilité</th>
+            <th>Date Prédiction</th>
+            <th>Facteurs</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model) {
+        <tr>
+            <td>@item.Employe?.Nom @item.Employe?.Prenom</td>
+            <td>@item.TypeRisque</td>
+            <td>@item.Probabilite</td>
+            <td>@item.DatePrediction.ToShortDateString()</td>
+            <td>@item.Facteurs</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.PredictionId">Détails</a>
+                <a asp-action="Edit" asp-route-id="@item.PredictionId">Modifier</a>
+                <a asp-action="Delete" asp-route-id="@item.PredictionId">Supprimer</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+<a asp-action="Create">Créer une prédiction</a>

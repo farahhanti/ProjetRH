@@ -1,0 +1,12 @@
+@model ProjetRH.Models.Formation
+<h2>Détails de la formation</h2>
+<p>Titre : @Model.Titre</p>
+<p>Description : @Model.Description</p>
+<p>Date début : @Model.DateDebut.ToShortDateString()</p>
+<p>Date fin : @Model.DateFin.ToShortDateString()</p>
+<p>Durée : @Model.Duree heures</p>
+<p>Lieu : @Model.Lieu</p>
+<p>Coût : @Model.Cout €</p>
+<p>Statut : @Model.Statut</p>
+<a asp-action="Edit" asp-route-id="@Model.FormationId">Modifier</a>
+<a asp-action="Index">Retour à la liste</a>

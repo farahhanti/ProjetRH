@@ -1,0 +1,11 @@
+@model ProjetRH.Models.Performance
+<h2>Détails de la performance</h2>
+<p>Employé: @Model.Employe?.Nom @Model.Employe?.Prenom</p>
+<p>Période: @Model.Periode</p>
+<p>Date Evaluation: @Model.DateEvaluation.ToShortDateString()</p>
+<p>Note Globale: @Model.NoteGlobale</p>
+<p>Objectifs Atteints: @Model.ObjectifsAtteints</p>
+<p>Compétences: @Model.Competences</p>
+<p>Commentaires: @Model.Commentaires</p>
+<a asp-action="Edit" asp-route-id="@Model.PerformanceId">Modifier</a>
+<a asp-action="Index">Retour à la liste</a>

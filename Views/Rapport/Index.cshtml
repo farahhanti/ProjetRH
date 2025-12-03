@@ -1,0 +1,31 @@
+@model IEnumerable<ProjetRH.Models.Rapport>
+<h2>Liste des rapports</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Type</th>
+            <th>Date Génération</th>
+            <th>Période</th>
+            <th>Format</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model) {
+        <tr>
+            <td>@item.Titre</td>
+            <td>@item.Type</td>
+            <td>@item.DateGeneration.ToShortDateString()</td>
+            <td>@item.Periode</td>
+            <td>@item.Format</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.RapportId">Détails</a>
+                <a asp-action="Edit" asp-route-id="@item.RapportId">Modifier</a>
+                <a asp-action="Delete" asp-route-id="@item.RapportId">Supprimer</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+<a asp-action="Create">Créer un rapport</a>

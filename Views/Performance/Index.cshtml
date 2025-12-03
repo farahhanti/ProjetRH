@@ -1,0 +1,290 @@
+@using ProjetRH.Models
+@model IEnumerable<Performance>
+
+    @{
+    ViewData["Title"] = "Suivi des performances";
+
+    var performances = Model?.ToList() ?? new List<Performance>();
+    var total = performances.Count;
+
+    double avgScore = total > 0 ? performances.Average(p => p.NoteGlobale) : 0;
+    double avgObjectives = total > 0 ? performances.Average(p => p.ObjectifsAtteints) : 0;
+
+    double progression = 0;
+    if (total >= 2)
+    {
+        var ordered = performances.OrderBy(p => p.DateEvaluation).ToList();
+        progression = ordered.Last().NoteGlobale - ordered.First().NoteGlobale;
+    }
+
+    string progressionPrefix = progression >= 0 ? "+" : "-";
+    string progressionClass = progression >= 0 ? "metric-pill-positive" : "metric-pill-negative";
+    }
+
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Suivi des performances</h1>
+            <p class="page-subtitle">Évaluations et objectifs des employés</p>
+        </div>
+
+        <a asp-controller="Performance"
+           asp-action="Create"
+           class="btn-primary-pill">
+            <span>+ Nouvelle évaluation</span>
+        </a>
+    </div>
+
+    <!-- Cartes de stats -->
+    <div class="metrics-grid">
+        <div class="metric-card card-soft">
+            <div class="metric-icon metric-icon-blue">
+                <span>🏅</span>
+            </div>
+            <div class="metric-body">
+                <div class="metric-label">Score moyen</div>
+                <div class="metric-value">
+                    @(total > 0 ? avgScore.ToString("0") : "0")/100
+                </div>
+            </div>
+        </div>
+
+        <div class="metric-card card-soft">
+            <div class="metric-icon metric-icon-green">
+                <span>🎯</span>
+            </div>
+            <div class="metric-body">
+                <div class="metric-label">Objectifs atteints</div>
+                <div class="metric-value">
+                    @(total > 0 ? avgObjectives.ToString("0") : "0")%
+                </div>
+            </div>
+        </div>
+
+        <div class="metric-card card-soft">
+            <div class="metric-icon metric-icon-orange">
+                <span>📋</span>
+            </div>
+            <div class="metric-body">
+                <div class="metric-label">Évaluations</div>
+                <div class="metric-value">@total</div>
+            </div>
+        </div>
+
+        <div class="metric-card card-soft">
+            <div class="metric-icon metric-icon-teal">
+                <span>📈</span>
+            </div>
+            <div class="metric-body">
+                <div class="metric-label">Progression</div>
+                <div class="metric-value-row">
+                    <span class="metric-value">
+                        @((total > 1 ? progressionPrefix + Math.Abs(progression).ToString("0.0") : "+0") + "%")
+                    </span>
+                    <span class="metric-pill @progressionClass">
+                        @(progression >= 0 ? "En hausse" : "En baisse")
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Graphiques (placeholders dans le même style) -->
+    <div class="chart-grid">
+        <div class="chart-card card-soft">
+            <div class="chart-header">
+                <h3 class="chart-title">Évolution des performances moyennes</h3>
+                <span class="chart-subtitle">Score global par période</span>
+            </div>
+            <div class="chart-placeholder">
+                Ton graphique (line chart) sera ici
+            </div>
+        </div>
+
+        <div class="chart-card card-soft">
+            <div class="chart-header">
+                <h3 class="chart-title">Performance par département</h3>
+                <span class="chart-subtitle">Comparaison des scores moyens</span>
+            </div>
+            <div class="chart-placeholder">
+                Ton graphique (bar chart) sera ici
+            </div>
+        </div>
+    </div>
+
+    <!-- Tableau des évaluations individuelles -->
+    <div class="card-soft perf-table-wrapper">
+        <div class="perf-table-header">
+            <h2 class="section-title">Évaluations individuelles</h2>
+        </div>
+
+        <table class="perf-table">
+            <thead>
+                <tr>
+                    <th>Employé</th>
+                    <th>Score</th>
+                    <th>Tendance</th>
+                    <th>Objectifs</th>
+                    <th>Progression</th>
+                    <th>Dernière évaluation</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (performances.Any())
+        {
+            foreach (var p in performances.OrderByDescending(p => p.DateEvaluation))
+            {
+                var percent = Math.Clamp(p.ObjectifsAtteints, 0, 100);
+                var tendanceClass = percent >= 80 ? "trend-up" : percent <= 50 ? "trend-down" : "trend-stable";
+                var tendanceLabel = percent >= 80 ? "En hausse" : percent <= 50 ? "En baisse" : "Stable";
+                var scoreColorClass = p.NoteGlobale >= 80 ? "score-excellent"
+                                  : p.NoteGlobale >= 70 ? "score-good"
+                                  : p.NoteGlobale >= 60 ? "score-medium"
+                                  : "score-low";
+                <tr>
+                    <td>
+                        <div class="emp-main">
+                            <div class="emp-avatar perf-avatar">
+                                @p.Employe?.Prenom?.FirstOrDefault()@p.Employe?.Nom?.FirstOrDefault()
+                            </div>
+                            <div>
+                                <div class="emp-name">@p.Employe?.Prenom @p.Employe?.Nom</div>
+                                <div class="emp-email">@p.Employe?.Departement?.Nom</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="perf-score-badge @scoreColorClass">
+                            @p.NoteGlobale.ToString("0")
+                        </span>
+                    </td>
+                    <td>
+                        <span class="perf-trend @tendanceClass">
+                            @tendanceLabel
+                        </span>
+                    </td>
+                    <td>@p.ObjectifsAtteints.ToString("0")%</td>
+                    <td>
+                        <div class="progress-wrapper">
+                            <div class="progress-bar">
+                                <div class="progress-bar-inner" style="width:@percent%;"></div>
+                            </div>
+                            <span class="progress-label">@percent.ToString("0")%</span>
+                        </div>
+                    </td>
+                    <td>@p.DateEvaluation.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        <a asp-controller="Performance"
+                           asp-action="Details"
+                           asp-route-id="@p.PerformanceId"
+                           class="link-action">Détails</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+ <!-- Lignes d'exemple pour visualiser le design -->
+                <tr>
+                    <td>
+                        <div class="emp-main">
+                            <div class="emp-avatar perf-avatar">SM</div>
+                            <div>
+                                <div class="emp-name">Sophie Martin</div>
+                                <div class="emp-email">Développement</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="perf-score-badge score-good">72</span></td>
+                    <td><span class="perf-trend trend-down">En baisse</span></td>
+                    <td>5/8</td>
+                    <td>
+                        <div class="progress-wrapper">
+                            <div class="progress-bar">
+                                <div class="progress-bar-inner" style="width:63%;"></div>
+                            </div>
+                            <span class="progress-label">63%</span>
+                        </div>
+                    </td>
+                    <td>15/01/2024</td>
+                    <td><a href="#" class="link-action">Détails</a></td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <div class="emp-main">
+                            <div class="emp-avatar perf-avatar">TD</div>
+                            <div>
+                                <div class="emp-name">Thomas Dubois</div>
+                                <div class="emp-email">Marketing</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="perf-score-badge score-low">68</span></td>
+                    <td><span class="perf-trend trend-down">En baisse</span></td>
+                    <td>3/6</td>
+                    <td>
+                        <div class="progress-wrapper">
+                            <div class="progress-bar">
+                                <div class="progress-bar-inner" style="width:50%;"></div>
+                            </div>
+                            <span class="progress-label">50%</span>
+                        </div>
+                    </td>
+                    <td>10/01/2024</td>
+                    <td><a href="#" class="link-action">Détails</a></td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <div class="emp-main">
+                            <div class="emp-avatar perf-avatar">ML</div>
+                            <div>
+                                <div class="emp-name">Marie Lefebvre</div>
+                                <div class="emp-email">RH</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="perf-score-badge score-excellent">88</span></td>
+                    <td><span class="perf-trend trend-up">En hausse</span></td>
+                    <td>9/10</td>
+                    <td>
+                        <div class="progress-wrapper">
+                            <div class="progress-bar">
+                                <div class="progress-bar-inner" style="width:90%;"></div>
+                            </div>
+                            <span class="progress-label">90%</span>
+                        </div>
+                    </td>
+                    <td>20/01/2024</td>
+                    <td><a href="#" class="link-action">Détails</a></td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <div class="emp-main">
+                            <div class="emp-avatar perf-avatar">PM</div>
+                            <div>
+                                <div class="emp-name">Pierre Moreau</div>
+                                <div class="emp-email">Finance</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="perf-score-badge score-excellent">91</span></td>
+                    <td><span class="perf-trend trend-up">En hausse</span></td>
+                    <td>7/7</td>
+                    <td>
+                        <div class="progress-wrapper">
+                            <div class="progress-bar">
+                                <div class="progress-bar-inner" style="width:100%;"></div>
+                            </div>
+                            <span class="progress-label">100%</span>
+                        </div>
+                    </td>
+                    <td>18/01/2024</td>
+                    <td><a href="#" class="link-action">Détails</a></td>
+                </tr>
+        }
+            </tbody>
+        </table>
+    </div>

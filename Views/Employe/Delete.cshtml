@@ -1,0 +1,8 @@
+@model ProjetRH.Models.Employe
+<h2>Supprimer Employé</h2>
+<p>Voulez-vous supprimer @Model.Nom @Model.Prenom ?</p>
+<form asp-action="DeleteConfirmed">
+    <input type="hidden" asp-for="EmployeId" />
+    <button type="submit">Confirmer</button>
+</form>
+<a asp-action="Index">Annuler</a>

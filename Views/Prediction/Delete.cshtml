@@ -1,0 +1,8 @@
+@model ProjetRH.Models.Prediction
+<h2>Supprimer la prédiction</h2>
+<p>Voulez-vous supprimer cette prédiction pour @Model.Employe?.Nom @Model.Employe?.Prenom ?</p>
+<form asp-action="DeleteConfirmed">
+    <input type="hidden" asp-for="PredictionId" />
+    <button type="submit">Confirmer</button>
+</form>
+<a asp-action="Index">Annuler</a>

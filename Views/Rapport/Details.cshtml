@@ -1,0 +1,10 @@
+@model ProjetRH.Models.Rapport
+<h2>Détails du rapport</h2>
+<p>Titre : @Model.Titre</p>
+<p>Type : @Model.Type</p>
+<p>Date de génération : @Model.DateGeneration.ToShortDateString()</p>
+<p>Période : @Model.Periode</p>
+<p>Contenu : @Model.Contenu</p>
+<p>Format : @Model.Format</p>
+<a asp-action="Edit" asp-route-id="@Model.RapportId">Modifier</a>
+<a asp-action="Index">Retour à la liste</a>

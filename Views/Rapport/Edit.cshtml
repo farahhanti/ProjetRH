@@ -1,0 +1,30 @@
+@model ProjetRH.Models.Rapport
+<form asp-action="Edit">
+    <input type="hidden" asp-for="RapportId" />
+    <div>
+        <label>Titre :</label>
+        <input asp-for="Titre" />
+    </div>
+    <div>
+        <label>Type :</label>
+        <input asp-for="Type" />
+    </div>
+    <div>
+        <label>Date de génération :</label>
+        <input asp-for="DateGeneration" type="date" />
+    </div>
+    <div>
+        <label>Période :</label>
+        <input asp-for="Periode" />
+    </div>
+    <div>
+        <label>Contenu :</label>
+        <textarea asp-for="Contenu"></textarea>
+    </div>
+    <div>
+        <label>Format :</label>
+        <input asp-for="Format" />
+    </div>
+    <button type="submit">Mettre à jour</button>
+</form>
+<a asp-action="Index">Retour à la liste</a>

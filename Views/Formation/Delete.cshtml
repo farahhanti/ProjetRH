@@ -1,0 +1,8 @@
+@model ProjetRH.Models.Formation
+<h2>Supprimer la formation</h2>
+<p>Voulez-vous supprimer la formation "@Model.Titre" ?</p>
+<form asp-action="DeleteConfirmed">
+    <input type="hidden" asp-for="FormationId" />
+    <button type="submit">Confirmer</button>
+</form>
+<a asp-action="Index">Annuler</a>

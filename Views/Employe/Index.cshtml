@@ -1,0 +1,92 @@
+@model IEnumerable<ProjetRH.Models.Employe>
+
+    @{
+    ViewData["Title"] = "Gestion des employés";
+    var total = Model?.Count() ?? 0;
+    }
+
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Gestion des employés</h1>
+            <p class="page-subtitle">
+                @total employés · @total affichés
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn-primary-pill">
+            <span>＋</span>
+            <span>Nouvel employé</span>
+        </a>
+    </div>
+
+    <div class="filter-bar">
+        <div class="input-chip">
+            <span>🔍</span>
+            <input type="text" placeholder="Rechercher par nom ou email…" />
+        </div>
+
+        <div class="input-chip select-chip">
+            <span>⚙️</span>
+            <span>Tous les départements</span>
+        </div>
+
+        <div class="input-chip select-chip">
+            <span>✅</span>
+            <span>Tous les statuts</span>
+        </div>
+    </div>
+
+    <table class="table-employes">
+        <thead>
+            <tr>
+                <th>Employé</th>
+                <th>Département</th>
+                <th>Poste</th>
+                <th>Statut</th>
+                <th>Risque</th>
+                <th>Date d'arrivée</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null)
+    {
+        foreach (var e in Model)
+        {
+            var initials = ((e.Prenom?.FirstOrDefault().ToString() ?? "") +
+                            (e.Nom?.FirstOrDefault().ToString() ?? "")).ToUpper();
+            <tr>
+                <td>
+                    <div class="emp-main">
+                        <div class="emp-avatar">@initials</div>
+                        <div>
+                            <div class="emp-name">@e.Prenom @e.Nom</div>
+                            <div class="emp-email">@e.Email</div>
+                        </div>
+                    </div>
+                </td>
+                <td>@e.Departement?.Nom</td>
+                <td>@e.Poste</td>
+                <td>
+                    <span class="badge-pill badge-success">Actif</span>
+                </td>
+                <td>
+                    <span class="badge-pill badge-danger">Élevé</span>
+                </td>
+                <td>@e.DateEmbauche.ToString(   "dd/MM/yyyy")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@e.EmployeId" class="link-action">Détails</a>
+                </td>
+            </tr>
+        }
+    }
+    else
+    {
+            <tr>
+                <td colspan="7" class="text-center text-muted py-4">
+                    Aucun employé trouvé.
+                </td>
+            </tr>
+    }
+        </tbody>
+    </table>

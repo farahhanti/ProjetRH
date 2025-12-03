@@ -1,0 +1,8 @@
+@model ProjetRH.Models.Absence
+<h2>Supprimer l'absence</h2>
+<p>Voulez-vous supprimer cette absence de @Model.Employe?.Nom @Model.Employe?.Prenom?</p>
+<form asp-action="DeleteConfirmed">
+    <input type="hidden" asp-for="AbsenceId" />
+    <button type="submit">Confirmer</button>
+</form>
+<a asp-action="Index">Annuler</a>

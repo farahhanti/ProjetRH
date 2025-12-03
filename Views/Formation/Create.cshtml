@@ -1,0 +1,37 @@
+@model ProjetRH.Models.Formation
+<form asp-action="Create">
+    <div>
+        <label>Titre :</label>
+        <input asp-for="Titre" />
+    </div>
+    <div>
+        <label>Description :</label>
+        <textarea asp-for="Description"></textarea>
+    </div>
+    <div>
+        <label>Date début :</label>
+        <input asp-for="DateDebut" type="date" />
+    </div>
+    <div>
+        <label>Date fin :</label>
+        <input asp-for="DateFin" type="date" />
+    </div>
+    <div>
+        <label>Durée (en heures) :</label>
+        <input asp-for="Duree" type="number" />
+    </div>
+    <div>
+        <label>Lieu :</label>
+        <input asp-for="Lieu" />
+    </div>
+    <div>
+        <label>Coût :</label>
+        <input asp-for="Cout" type="number" step="0.01" />
+    </div>
+    <div>
+        <label>Statut :</label>
+        <input asp-for="Statut" />
+    </div>
+    <button type="submit">Enregistrer</button>
+</form>
+<a asp-action="Index">Retour à la liste</a>

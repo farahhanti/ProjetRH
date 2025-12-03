@@ -1,0 +1,34 @@
+@model ProjetRH.Models.Performance
+<form asp-action="Edit">
+    <input type="hidden" asp-for="PerformanceId" />
+    <div>
+        <label>Employé :</label>
+        <select asp-for="EmployeId" asp-items="ViewBag.Employes"></select>
+    </div>
+    <div>
+        <label>Période :</label>
+        <input asp-for="Periode" />
+    </div>
+    <div>
+        <label>Date d'évaluation :</label>
+        <input asp-for="DateEvaluation" type="date" />
+    </div>
+    <div>
+        <label>Note Globale :</label>
+        <input asp-for="NoteGlobale" type="number" step="0.01" />
+    </div>
+    <div>
+        <label>Objectifs Atteints :</label>
+        <input asp-for="ObjectifsAtteints" type="number" step="0.01" />
+    </div>
+    <div>
+        <label>Compétences :</label>
+        <textarea asp-for="Competences"></textarea>
+    </div>
+    <div>
+        <label>Commentaires :</label>
+        <textarea asp-for="Commentaires"></textarea>
+    </div>
+    <button type="submit">Mettre à jour</button>
+</form>
+<a asp-action="Index">Retour à la liste</a>

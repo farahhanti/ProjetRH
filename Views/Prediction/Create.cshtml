@@ -1,0 +1,29 @@
+@model ProjetRH.Models.Prediction
+<form asp-action="Create">
+    <div>
+        <label>Employé :</label>
+        <select asp-for="EmployeId" asp-items="ViewBag.Employes"></select>
+    </div>
+    <div>
+        <label>Type de risque :</label>
+        <input asp-for="TypeRisque" />
+    </div>
+    <div>
+        <label>Probabilité :</label>
+        <input asp-for="Probabilite" type="number" step="0.01" />
+    </div>
+    <div>
+        <label>Date de prédiction :</label>
+        <input asp-for="DatePrediction" type="date" />
+    </div>
+    <div>
+        <label>Facteurs :</label>
+        <textarea asp-for="Facteurs"></textarea>
+    </div>
+    <div>
+        <label>Recommandations :</label>
+        <textarea asp-for="Recommandations"></textarea>
+    </div>
+    <button type="submit">Enregistrer</button>
+</form>
+<a asp-action="Index">Retour à la liste</a>

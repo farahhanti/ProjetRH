@@ -1,0 +1,10 @@
+@model ProjetRH.Models.Prediction
+<h2>Détails de la prédiction</h2>
+<p>Employé : @Model.Employe?.Nom @Model.Employe?.Prenom</p>
+<p>Type de risque : @Model.TypeRisque</p>
+<p>Probabilité : @Model.Probabilite</p>
+<p>Date de prédiction : @Model.DatePrediction.ToShortDateString()</p>
+<p>Facteurs : @Model.Facteurs</p>
+<p>Recommandations : @Model.Recommandations</p>
+<a asp-action="Edit" asp-route-id="@Model.PredictionId">Modifier</a>
+<a asp-action="Index">Retour à la liste</a>

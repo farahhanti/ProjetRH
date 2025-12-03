@@ -1,0 +1,31 @@
+@model IEnumerable<ProjetRH.Models.Formation>
+<h2>Liste des formations</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Date début</th>
+            <th>Date fin</th>
+            <th>Lieu</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model) {
+        <tr>
+            <td>@item.Titre</td>
+            <td>@item.DateDebut.ToShortDateString()</td>
+            <td>@item.DateFin.ToShortDateString()</td>
+            <td>@item.Lieu</td>
+            <td>@item.Statut</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.FormationId">Détails</a>
+                <a asp-action="Edit" asp-route-id="@item.FormationId">Modifier</a>
+                <a asp-action="Delete" asp-route-id="@item.FormationId">Supprimer</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+<a asp-action="Create">Créer une formation</a>

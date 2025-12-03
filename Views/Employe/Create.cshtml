@@ -1,0 +1,18 @@
+@model ProjetRH.Models.Employe
+<form asp-action="Create">
+    <div>
+        <label>Nom:</label>
+        <input asp-for="Nom" />
+    </div>
+    <div>
+        <label>Prénom:</label>
+        <input asp-for="Prenom" />
+    </div>
+    <div>
+        <label>Département:</label>
+        <select asp-for="DepartementId" asp-items="ViewBag.Departements"></select>
+    </div>
+    <!-- autres champs -->
+    <button type="submit">Enregistrer</button>
+</form>
+<a asp-action="Index">Retour à la liste</a>

@@ -1,0 +1,22 @@
+@model ProjetRH.Models.Absence
+<form asp-action="Create">
+    <div>
+        <label>Employé :</label>
+        <select asp-for="EmployeId" asp-items="ViewBag.Employes"></select>
+    </div>
+    <div>
+        <label>Date début :</label>
+        <input asp-for="DateDebut" type="date" />
+    </div>
+    <div>
+        <label>Date fin :</label>
+        <input asp-for="DateFin" type="date" />
+    </div>
+    <div>
+        <label>Type :</label>
+        <input asp-for="Type" />
+    </div>
+    <!-- autres champs -->
+    <button type="submit">Enregistrer</button>
+</form>
+<a asp-action="Index">Retour à la liste</a>
